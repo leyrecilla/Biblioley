@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>biblioley — Biblioteca de prompts para v0</title>
+<meta name="description" content="Biblioteca completa de prompts optimizados para v0: patrones, categorías y buenas prácticas para maximizar tu productividad." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-soft: #11141c;
+    --surface: #151924;
+    --border: #242a38;
+    --fg: #e8eaf0;
+    --muted: #9aa3b5;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f8fb;
+      --bg-soft: #ffffff;
+      --surface: #ffffff;
+      --border: #e4e7ef;
+      --fg: #131722;
+      --muted: #5c6478;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; font-size: 1.05rem; }
+  .brand span.mark {
+    width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 15px;
+  }
+  nav.links { display: flex; gap: 22px; align-items: center; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+  nav.links a:hover { color: var(--fg); }
+  @media (max-width: 640px) { nav.links a.hide { display: none; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent;
+    font-size: .95rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #a78bff); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { border-color: var(--border); background: var(--surface); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 84px 0 64px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% 20% auto; height: 420px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 35%, transparent), transparent);
+    filter: blur(40px); opacity: .55; pointer-events: none;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .82rem;
+  }
+  .pill b { color: var(--fg); font-weight: 600; }
+  h1 {
+    position: relative; margin: 22px auto 16px; max-width: 16ch;
+    font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800;
+  }
+  .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { position: relative; max-width: 60ch; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+  .cta { position: relative; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .stats { position: relative; display: flex; gap: 34px; justify-content: center; margin-top: 42px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 1.5rem; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: .85rem; }
+
+  /* Sections */
+  section { padding: 68px 0; }
+  .sec-head { text-align: center; max-width: 62ch; margin: 0 auto 40px; }
+  .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { margin: 10px 0 8px; font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.02em; }
+  .sec-head p { color: var(--muted); margin: 0; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  .card .ico { font-size: 1.5rem; }
+  .card h3 { margin: 10px 0 6px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .tag {
+    display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: color-mix(in srgb, var(--accent) 70%, var(--fg)); font-size: .75rem; font-weight: 600;
+  }
+
+  /* Steps */
+  .steps { counter-reset: s; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .step { position: relative; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 700; font-size: .9rem;
+  }
+  .step h3 { margin: 12px 0 6px; font-size: 1rem; }
+  .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+  /* Code */
+  pre {
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; overflow-x: auto; font-size: .86rem; line-height: 1.65;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .pre-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pre-head span { color: var(--muted); font-size: .82rem; }
+
+  /* CTA */
+  .cta-box {
+    text-align: center; padding: 52px 24px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface));
+  }
+  .cta-box p { color: var(--muted); max-width: 52ch; margin: 0 auto 22px; }
+
+  footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: .88rem; }
+  .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">📚</span> biblioley</a>
+    <nav class="links">
+      <a class="hide" href="#categorias">Categorías</a>
+      <a class="hide" href="#como">Cómo usar</a>
+      <a class="hide" href="#stack">Stack</a>
+      <a class="btn btn-primary" href="#como">Explorar prompts</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="pill">★ <b>120+</b> prompts optimizados para v0</span>
+    <h1>Tu biblioteca de <span class="grad">prompts para v0</span></h1>
+    <p class="lede">
+      Colección curada de prompts, patrones y mejores prácticas para construir interfaces
+      con v0 más rápido. Cada prompt viene con contexto, casos de uso y etiquetas.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#categorias">Ver la biblioteca</a>
+      <a class="btn btn-ghost" href="#como">Cómo empezar</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>categorías</span></div>
+      <div class="stat"><b>120+</b><span>prompts</span></div>
+      <div class="stat"><b>MIT</b><span>licencia</span></div>
+    </div>
+  </div>
+
+  <section id="categorias">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Categorías</div>
+        <h2>Todo organizado por lo que quieres construir</h2>
+        <p>Elige un dominio y arranca desde un prompt que ya funciona.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico">🖥️</div>
+          <h3>Desarrollo Web</h3>
+          <p>Interfaces, landing pages, dashboards y componentes con React y Next.js.</p>
+          <span class="tag">42 prompts</span>
+        </article>
+        <article class="card">
+          <div class="ico">📊</div>
+          <h3>Análisis y Procesamiento</h3>
+          <p>Conversión de datos, limpieza y reportes a partir de información cruda.</p>
+          <span class="tag">24 prompts</span>
+        </article>
+        <article class="card">
+          <div class="ico">✍️</div>
+          <h3>Escritura y Contenido</h3>
+          <p>Copy, blog posts, documentación y comunicación de producto.</p>
+          <span class="tag">21 prompts</span>
+        </article>
+        <article class="card">
+          <div class="ico">🧩</div>
+          <h3>Programación</h3>
+          <p>Debugging, refactoring, tests y arquitectura limpia.</p>
+          <span class="tag">19 prompts</span>
+        </article>
+        <article class="card">
+          <div class="ico">🎨</div>
+          <h3>Diseño</h3>
+          <p>Sistemas de diseño, UX, accesibilidad y flujos de usuario.</p>
+          <span class="tag">16 prompts</span>
+        </article>
+        <article class="card">
+          <div class="ico">✨</div>
+          <h3>Metaprompts</h3>
+          <p>Plantillas reutilizables para transformar y encadenar otros prompts.</p>
+          <span class="tag">9 prompts</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" style="background: var(--bg-soft); border-block: 1px solid var(--border);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Cómo usar</div>
+        <h2>De cero a tu primer prompt en 3 pasos</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Elige una categoría</h3>
+          <p>Busca el tipo de proyecto que quieres generar y encuentra el prompt adecuado.</p>
+        </div>
+        <div class="step">
+          <h3>Copia y adapta</h3>
+          <p>Personaliza el contexto, los restricciones y el stack que usas.</p>
+        </div>
+        <div class="step">
+          <h3>Pégalo en v0</h3>
+          <p>Envíalo tal cual y refina la interfaz generada en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="pre-head" style="margin-top:32px">
+        <span>lib/prompts/miPrompt.ts</span>
+        <span>TypeScript</span>
+      </div>
+      <pre><code>export const miPrompt = {
+  titulo: "Landing page para producto SaaS",
+  categoria: "Desarrollo Web",
+  descripcion: "Hero, pricing y FAQ responsive con Tailwind",
+  contenido: "Crea una landing page para [producto] con...",
+  casos_uso: ["Lanzamiento", "Campaña de acquisition"],
+  etiquetas: ["landing", "saas", "tailwind"]
+}</code></pre>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Stack</div>
+        <h2>Moderno por dentro, simple por fuera</h2>
+        <p>Construido con herramientas que ya conoces.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="ico">⚛️</div><h3>Next.js 16</h3><p>App Router, React 19 y renderizado híbrido.</p></article>
+        <article class="card"><div class="ico">🔷</div><h3>TypeScript</h3><p>Tipos estrictos en prompts, datos y componentes.</p></article>
+        <article class="card"><div class="ico">🎨</div><h3>Tailwind 4</h3><p>Estilos utilitarios con tokens de diseño.</p></article>
+        <article class="card"><div class="ico">🧱</div><h3>shadcn/ui</h3><p>Componentes accesibles listos para copiar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Empieza a construir más rápido</h2>
+        <p>Clona el repositorio, instala dependencias y abre la biblioteca de prompts en tu editor.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/leyrecilla/biblioley" target="_blank" rel="noopener">Ver en GitHub</a>
+          <a class="btn btn-ghost" href="#top">Volver arriba</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2024 biblioley · MIT License</span>
+    <span>
+      <a href="https://github.com/leyrecilla/biblioley" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://v0.app/docs" target="_blank" rel="noopener">Documentación de v0</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
